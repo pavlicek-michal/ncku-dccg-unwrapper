@@ -1,4 +1,4 @@
-"""Floor Area: the Grasshopper adapter for my_tool.floor_area. Thin on purpose.
+"""Column Axes: the Grasshopper adapter for my_tool.column_axes. Thin on purpose.
 
 Everything above the line of dashes is the same in every component: it finds
 this package's own copy of the core (shipped inside the .yak, in lib/) and
@@ -40,24 +40,14 @@ import System  # noqa: E402, F401
 import Rhino.Geometry as rg  # noqa: E402
 from ghpythonlib.componentbase import executingcomponent as component  # noqa: E402
 
-from my_tool import floor_area  # noqa: E402
+from my_tool import column_axes  # noqa: E402
 
 
-ERROR = Grasshopper.Kernel.GH_RuntimeMessageLevel.Error
-
-
-class Mt_FloorArea(component):
-    def RunScript(self, outline):
-        if outline is None:
-            return None, None
-        ok, polyline = outline.TryGetPolyline()
-        if not ok:
-            ghenv.Component.AddRuntimeMessage(ERROR, "the outline must be a polyline")  # noqa: F821
-            return None, None
-        try:
-            area, centroid = floor_area([(p.X, p.Y, p.Z) for p in polyline])
-        except ValueError as e:
-            # The core says what is wrong; the adapter only shows it, as a red balloon.
-            ghenv.Component.AddRuntimeMessage(ERROR, str(e))  # noqa: F821
-            return None, None
-        return area, rg.Point3d(centroid.x, centroid.y, centroid.z)
+class Sn_UnwrapAndNest(component):
+    def RunScript(self, bases, height, direction):
+        if not bases or not height:
+            return None
+        # Rhino geometry in, plain numbers to the core, Rhino geometry back out.
+        up = (direction.X, direction.Y, direction.Z) if direction is not None else (0.0, 0.0, 1.0)
+        axes = column_axes([(p.X, p.Y, p.Z) for p in bases], height, up)
+        return [rg.Line(rg.Point3d(*axis.start), rg.Point3d(*axis.end)) for axis in axes]

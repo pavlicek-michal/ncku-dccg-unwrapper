@@ -1,0 +1,1 @@
+"""my_tool: the pure core. No Rhino, no viewer, no file dialogs in this package."""
