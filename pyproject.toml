@@ -3,7 +3,7 @@ name = "strip_nester"
 version = "0.1.0"
 description = "One sentence: what this tool makes, and for whom."
 readme = "README.md"
-requires-python = ">=3.9"                                         # Rhino 8 runs CPython 3.9: the core must too
+requires-python = ">=3.9" # Rhino 8 runs CPython 3.9: the core must too
 dependencies = [
     "compas>=2.0",
     "matplotlib>=3.9.4",
@@ -23,7 +23,8 @@ build-backend = "hatchling.build"
 packages = ["src/strip_nester"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"] # the spec; scripts/tests checks the build scripts
+testpaths = ["tests"]                                                         # the spec; scripts/tests checks the build scripts
+filterwarnings = ["ignore::pyparsing.PyparsingDeprecationWarning:matplotlib"]
 
 # Read by scripts/ghuser.py and scripts/dev.py.
 [tool.ghuser]
