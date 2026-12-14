@@ -4,20 +4,28 @@ from dataclasses import dataclass
 from typing import Literal
 
 
+@dataclass(frozen=True)
 class Point2D:
-    def __init__(self, x: float, y: float) -> None:
-        self.x = x
-        self.y = y
+    x: float
+    y: float
 
     def __add__(self, other: Point2D | tuple[float, float]) -> Point2D:
         if isinstance(other, Point2D):
             return Point2D(self.x + other.x, self.y + other.y)
-        elif isinstance(other, tuple) and len(other) == 2:
+        if isinstance(other, tuple) and len(other) == 2:
             return Point2D(self.x + other[0], self.y + other[1])
-        else:
-            raise TypeError(
-                f"Unsupported operand type(s) for +: 'Point2D' and '{type(other).__name__}'"
-            )
+        raise TypeError(
+            f"Unsupported operand type(s) for +: 'Point2D' and '{type(other).__name__}'"
+        )
+
+    def __sub__(self, other: Point2D | tuple[float, float]) -> Point2D:
+        if isinstance(other, Point2D):
+            return Point2D(self.x - other.x, self.y - other.y)
+        if isinstance(other, tuple) and len(other) == 2:
+            return Point2D(self.x - other[0], self.y - other[1])
+        raise TypeError(
+            f"Unsupported operand type(s) for -: 'Point2D' and '{type(other).__name__}'"
+        )
 
     def __mul__(self, scalar: float) -> Point2D:
         return Point2D(self.x * scalar, self.y * scalar)
@@ -25,19 +33,11 @@ class Point2D:
     def __rmul__(self, scalar: float) -> Point2D:
         return self.__mul__(scalar)
 
-    def __sub__(self, other):
-        if isinstance(other, Point2D):
-            return Point2D(self.x - other.x, self.y - other.y)
-        elif isinstance(other, tuple) and len(other) == 2:
-            return Point2D(self.x - other[0], self.y - other[1])
-        else:
-            raise TypeError(
-                f"Unsupported operand type(s) for -: 'Point2D' and '{type(other).__name__}'"
-            )
-
     def length(self) -> float:
-        return (self.x**2 + self.y**2) ** 0.5
+        return math.hypot(self.x, self.y)
 
+
+import math
 
 Point3D = list[float]
 
@@ -47,10 +47,10 @@ class PlacedTriangle:
     fkey: int
     # vkey to 2D coords
     vertices_2d: dict[int, Point2D]
-    # ccw order of vertices
+    # ccw order of 3D vertex keys
     order: tuple[int, int, int]
-    # ccw order of unique 2D vertex IDs in strip.vertices_2d
-    order_2d: tuple[int, int, int]
+    # ccw order of unique 2D vertex IDs in strip.vertices_2d (assigned on strip commit)
+    order_2d: tuple[int, int, int] | None = None
 
     @property
     def area(self) -> float:

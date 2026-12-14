@@ -2,7 +2,7 @@ import math
 
 from compas.datastructures import Mesh
 
-from strip_nester.shared import Strip, Edge, Point2D
+from strip_nester.shared import Edge, Point2D, Strip
 from strip_nester.visualizer import visualize_mesh_and_strips
 
 
