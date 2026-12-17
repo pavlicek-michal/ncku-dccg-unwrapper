@@ -8,10 +8,10 @@ from compas.geometry import Box
 
 from strip_nester.shared import Point2D
 from strip_nester.unwrapper import (
-    sss_to_coords,
     find_shared_edge,
     place_face,
     place_first_face,
+    sss_to_coords,
     unwrap_mesh,
 )
 

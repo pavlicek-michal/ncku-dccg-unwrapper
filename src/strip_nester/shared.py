@@ -100,6 +100,7 @@ class Strip:
         self.vertices_2d: dict[int, Point2D] = {}
         self.aabb = AABB(0, 0, 0, 0)
         self.rotation_angle = 0.0
+        self.offset = Point2D(0.0, 0.0)
 
     def add_vertex_2d(self, point: Point2D) -> int:
         v2d_id = len(self.vertices_2d)
